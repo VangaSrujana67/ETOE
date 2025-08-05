@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('799.jpg'); /* Replace with your image path */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .signup-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 10px 20px;
+            font-size: 14px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .signup-button:hover {
+            background-color: #218838;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.9); /* Transparent white background */
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            background-color: transparent;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #007BFF;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+
+        .tabs button.active {
+            color: #333;
+            border-bottom: 2px solid #007BFF;
+        }
+
+        .form-container {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            height: 260px;
+        }
+
+        .form-slider {
+            display: flex;
+            transition: transform 0.3s ease-in-out;
+            width: 200%;
+        }
+
+        .form {
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #007BFF;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .login-button:hover {
+            background-color: #0056b3;
+        }
+
+        .footer-text {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .footer-text a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Signup Button -->
+    <a href="signup.html" class="signup-button">Sign Up</a>
+
+    <div class="login-container">
+        <h2>Login</h2>
+        <div class="tabs">
+            <button id="user-tab" class="active">User</button>
+            <button id="admin-tab">Admin</button>
+        </div>
+        <div class="form-container">
+            <div class="form-slider" id="form-slider">
+                <!-- User Login Form -->
+                <div class="form">
+                    <form id="user-login">
+                        <div class="form-group">
+                            <label for="user-email">Email</label>
+                            <input type="email" id="user-email" name="email" placeholder="Enter your email" required>
+                            <span id="user-email-error" class="error">Invalid email. User email must start with "po" and end with "@gmail.com".</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-password">Password</label>
+                            <input type="password" id="user-password" name="password" placeholder="Enter your password" required>
+                            <span id="user-password-error" class="error">Password must be at least 6 characters long.</span>
+                        </div>
+                        <button type="submit" class="login-button">Login as User</button>
+                    </form>
+                </div>
+                <!-- Admin Login Form -->
+                <div class="form">
+                    <form id="admin-login">
+                        <div class="form-group">
+                            <label for="admin-email">Email</label>
+                            <input type="email" id="admin-email" name="email" placeholder="Enter your email" required>
+                            <span id="admin-email-error" class="error">Invalid email. Admin email must start with "ad" and end with "@gmail.com".</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-password">Password</label>
+                            <input type="password" id="admin-password" name="password" placeholder="Enter your password" required>
+                            <span id="admin-password-error" class="error">Password must be at least 6 characters long.</span>
+                        </div>
+                        <button type="submit" class="login-button">Login as Admin</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-text">
+            <p>Forgot your password? <a href="forgot.html">Click here</a></p>
+        </div>
+    </div>
+    <script>
+        // Tab Switching
+        const userTab = document.getElementById('user-tab');
+        const adminTab = document.getElementById('admin-tab');
+        const formSlider = document.getElementById('form-slider');
+
+        userTab.addEventListener('click', () => {
+            formSlider.style.transform = 'translateX(0)';
+            userTab.classList.add('active');
+            adminTab.classList.remove('active');
+        });
+
+        adminTab.addEventListener('click', () => {
+            formSlider.style.transform = 'translateX(-50%)';
+            adminTab.classList.add('active');
+            userTab.classList.remove('active');
+        });
+
+        // Form Validation
+        function validateForm(email, password, emailError, passwordError, isAdmin = false) {
+            let valid = true;
+
+            // Email Validation
+            const userEmailRegex = /^po[a-zA-Z0-9._%+-]*@gmail\.com$/; // User email: Starts with "po"
+            const adminEmailRegex = /^ad[a-zA-Z0-9._%+-]*@gmail\.com$/; // Admin email: Starts with "ad"
+
+            if (isAdmin ? !adminEmailRegex.test(email.value) : !userEmailRegex.test(email.value)) {
+                emailError.style.display = 'block';
+                emailError.textContent = isAdmin
+                    ? 'Invalid Email'
+                    : 'Invalid Email';
+                valid = false;
+            } else {
+                emailError.style.display = 'none';
+            }
+
+            // Password Validation
+            if (password.value.length < 6) {
+                passwordError.style.display = 'block';
+                passwordError.textContent = 'Password must be at least 6 characters long.';
+                valid = false;
+            } else {
+                passwordError.style.display = 'none';
+            }
+
+            return valid;
+        }
+
+        // User Login
+        const userLoginForm = document.getElementById('user-login');
+        userLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('user-email');
+            const password = document.getElementById('user-password');
+            const emailError = document.getElementById('user-email-error');
+            const passwordError = document.getElementById('user-password-error');
+
+            if (validateForm(email, password, emailError, passwordError, false)) {
+                alert('User logged in successfully!');
+                window.location.href = 'homepage.html'; // Redirect to user homepage
+            }
+        });
+
+        // Admin Login
+        const adminLoginForm = document.getElementById('admin-login');
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('admin-email');
+            const password = document.getElementById('admin-password');
+            const emailError = document.getElementById('admin-email-error');
+            const passwordError = document.getElementById('admin-password-error');
+
+            if (validateForm(email, password, emailError, passwordError, true)) {
+                alert('Admin logged in successfully!');
+                window.location.href = 'admin-homepage.html'; // Redirect to admin dashboard
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts Page with Map and Charts</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .back-arrow {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #4CAF50;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .back-arrow:hover {
+            color: #388E3C;
+        }
+
+        #map {
+            height: 50vh;
+            width: 100%;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 20px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 24px;
+        }
+
+        .chart-container {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .chart {
+            width: 45%;
+            max-width: 500px;
+            margin: 20px;
+        }
+
+        .alert-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            font-size: 16px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="homepage.html" class="back-arrow">&#8594; Back</a>
+    <div class="heading">Alerts Section</div>
+    <div id="map"></div>
+
+    <!-- Updated Alert Box showing alert count -->
+    <div class="alert-container" id="alertBox">
+        Alerts Count: 0
+    </div>
+
+    <div class="chart-container">
+        <div class="chart">
+            <canvas id="barChart"></canvas>
+        </div>
+        <div class="chart">
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Initialize the map centered on Koritapadu, Guntur
+        var map = L.map('map').setView([16.3067, 80.4365], 13); // Default view if geolocation fails
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Add a marker for the live location
+        var liveLocationMarker;
+
+        // Function to display the live location
+        function displayLiveLocation(position) {
+            const { latitude, longitude } = position.coords;
+
+            // Center the map on the live location
+            map.setView([latitude, longitude], 15);
+
+            // Add a marker for the live location
+            if (liveLocationMarker) {
+                liveLocationMarker.setLatLng([latitude, longitude]); // Update existing marker
+            } else {
+                liveLocationMarker = L.marker([latitude, longitude]).addTo(map);
+                liveLocationMarker.bindPopup("<b>Your Current Location</b>").openPopup();
+            }
+        }
+
+        // Function to handle geolocation errors
+        function handleLocationError(error) {
+            console.error("Error accessing location: ", error.message);
+            alert("Unable to fetch your location. Please enable location services and try again.");
+        }
+
+        // Access the user's live location
+        if (navigator.geolocation) {
+            navigator.geolocation.watchPosition(displayLiveLocation, handleLocationError, {
+                enableHighAccuracy: true, // Use high accuracy if available
+                maximumAge: 0, // Do not use cached location data
+            });
+        } else {
+            alert("Geolocation is not supported by your browser.");
+        }
+
+        // Random Alert Messages
+        const alertMessages = [
+            "Alert: Waste Found!!!",
+            "Alert: Waste Found!!!",
+            "Alert: Waste Found!!!",
+            "Alert: Waste Found!!!",
+            "Alert: Waste Found!!!"
+        ];
+
+        // Function to generate random alerts in Koritapadu
+        function generateKoritapaduAlerts() {
+            const baseLat = 16.3067; // Base latitude for Koritapadu
+            const baseLon = 80.4365; // Base longitude for Koritapadu
+            let alertCount = 0; // Variable to track the number of alerts generated
+
+            for (let i = 0; i < 3; i++) { // Generate 3 popups
+                const randomLat = baseLat + (Math.random() - 0.5) * 0.01; // Slightly offset latitude
+                const randomLon = baseLon + (Math.random() - 0.5) * 0.01; // Slightly offset longitude
+                const randomMessage = alertMessages[Math.floor(Math.random() * alertMessages.length)];
+
+                // Add a marker to the map
+                const marker = L.marker([randomLat, randomLon]).addTo(map);
+                marker.bindPopup(`<b>ALERT:</b> ${randomMessage}`).openPopup();
+
+                // Increment the alert count
+                alertCount++;
+            }
+
+            // Update the alert box with the alert count
+            const alertBox = document.getElementById('alertBox');
+            alertBox.innerText = `Alerts Count: ${alertCount}`;
+        }
+
+        // Generate the alerts for Koritapadu when the page loads
+        generateKoritapaduAlerts();
+
+        // Data for Bar Chart (Complaints Raised and Solved)
+        const barChartData = {
+            labels: ['Raised Complaints', 'Solved Complaints'],
+            datasets: [{
+                label: 'Complaints',
+                data: [2345, 1789], // Random data for raised and solved complaints
+                backgroundColor: ['#4CAF50', '#FF5733'],
+                borderColor: ['#388E3C', '#C0392B'],
+                borderWidth: 1
+            }]
+        };
+
+        // Bar Chart Configuration
+        const barChartConfig = {
+            type: 'bar',
+            data: barChartData,
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        };
+
+        // Initialize Bar Chart
+        var barChart = new Chart(document.getElementById('barChart'), barChartConfig);
+
+        // Data for Pie Chart (Complaints Distribution)
+        const pieChartData = {
+            labels: ['Raised Complaints', 'Solved Complaints'],
+            datasets: [{
+                data: [2345, 1789], // Same random data for pie chart
+                backgroundColor: ['#4CAF50', '#FF5733'],
+                hoverOffset: 4
+            }]
+        };
+
+        // Pie Chart Configuration
+        const pieChartConfig = {
+            type: 'pie',
+            data: pieChartData
+        };
+
+        // Initialize Pie Chart
+        var pieChart = new Chart(document.getElementById('pieChart'), pieChartConfig);
+    </script>
+
+</body>
+</html>

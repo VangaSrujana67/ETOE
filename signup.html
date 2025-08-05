@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ddd;
+        }
+
+        .signup-container {
+            background-image: url("8738.jpg");
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .signup-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #020e12;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #020713;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #007BFF;
+        }
+
+        .form-group input.error {
+            border-color: red;
+        }
+
+        .signup-button {
+            width: 100%;
+            padding: 10px;
+            background-color: #03090f;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .signup-button:hover {
+            background-color: #0056b3;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #01070e;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .horizontal-group {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .horizontal-group .form-group {
+            width: 48%;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .view-password {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            cursor: pointer;
+        }
+
+        .password-mismatch-message {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h2>Sign Up</h2>
+        <form id="signup-form" onsubmit="registerUser(event)">
+            <!-- First Name and Last Name Horizontally -->
+            <div class="horizontal-group">
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" name="first-name" placeholder="Enter your first name" required>
+                </div>
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" name="last-name" placeholder="Enter your last name" required>
+                </div>
+            </div>
+
+            <!-- Mobile Number below First Name -->
+            <div class="form-group">
+                <label for="mobile-number">Mobile Number</label>
+                <input type="text" id="mobile-number" name="mobile-number" placeholder="Enter your mobile number" required>
+                <span id="mobile-error" class="error-message"></span>
+            </div>
+
+            <!-- Email below Mobile Number -->
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                <span id="email-error" class="error-message"></span>
+            </div>
+
+            <!-- Admin ID -->
+            <div class="form-group">
+                <label for="admin-id">Admin ID (Optional)</label>
+                <input type="text" id="admin-id" name="admin-id" placeholder="Enter your Admin ID (if applicable)">
+            </div>
+
+            <!-- Password and Confirm Password Horizontally -->
+            <div class="horizontal-group">
+                <div class="form-group password-container">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <span class="view-password" onclick="togglePasswordVisibility('password')">👁️</span>
+                </div>
+                <div class="form-group password-container">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required oninput="checkPasswordMatch()">
+                    
+                    <span id="password-match-error" class="password-mismatch-message"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="signup-button">Sign Up</button>
+        </form>
+        <a href="index.html" class="back-link">Already have an account? Login</a>
+    </div>
+
+    <script>
+        function togglePasswordVisibility(id) {
+            const passwordField = document.getElementById(id);
+            const type = passwordField.type === 'password' ? 'text' : 'password';
+            passwordField.type = type;
+        }
+
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const passwordMatchError = document.getElementById('password-match-error');
+
+            if (password !== confirmPassword) {
+                passwordMatchError.textContent = 'Passwords do not match.';
+                document.getElementById('confirm-password').classList.add('error');
+            } else {
+                passwordMatchError.textContent = '';
+                document.getElementById('confirm-password').classList.remove('error');
+            }
+        }
+
+        function registerUser(event) {
+            event.preventDefault(); // Prevent form submission
+
+            // Get input values
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const mobileInput = document.getElementById('mobile-number');
+            const emailInput = document.getElementById('email');
+            const adminId = document.getElementById('admin-id').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            // Validation: Email and Mobile Number
+            const emailRegexPo = /^po[a-zA-Z0-9._%+-]*@gmail\.com$/;
+            const emailRegexAd = /^ad[a-zA-Z0-9._%+-]*@gmail\.com$/;
+            const mobileRegex = /^[6789]\d{9}$/;
+
+            const emailError = document.getElementById('email-error');
+            const mobileError = document.getElementById('mobile-error');
+            const passwordMatchError = document.getElementById('password-match-error');
+
+            let isValid = true;
+
+            // Validate email based on Admin ID
+            if (adminId === '') {
+                if (!emailRegexPo.test(emailInput.value)) {
+                    emailError.textContent = 'Invalid Email';
+                    emailInput.classList.add('error');
+                    isValid = false;
+                } else {
+                    emailError.textContent = '';
+                    emailInput.classList.remove('error');
+                }
+            } else {
+                if (!emailRegexAd.test(emailInput.value)) {
+                    emailError.textContent = 'Invalid Email';
+                    emailInput.classList.add('error');
+                    isValid = false;
+                } else {
+                    emailError.textContent = '';
+                    emailInput.classList.remove('error');
+                }
+            }
+
+            // Validate mobile number
+            if (!mobileRegex.test(mobileInput.value)) {
+                mobileError.textContent = 'Invalid mobile number.';
+                mobileInput.classList.add('error');
+                isValid = false;
+            } else {
+                mobileError.textContent = '';
+                mobileInput.classList.remove('error');
+            }
+
+            // Validate password match
+            if (password !== confirmPassword) {
+                passwordMatchError.textContent = 'Passwords do not match.';
+                document.getElementById('confirm-password').classList.add('error');
+                isValid = false;
+            } else {
+                passwordMatchError.textContent = '';
+                document.getElementById('confirm-password').classList.remove('error');
+            }
+
+            if (!isValid) {
+                return; // Stop if validation fails
+            }
+
+            // Save the user to localStorage (for demo purposes)
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userExists = users.find(
+                user => user.email === emailInput.value || (adminId && user.adminId === adminId)
+            );
+
+            if (userExists) {
+                alert('User with this email or Admin ID already exists. Please use a different one.');
+            } else {
+                users.push({ firstName, lastName, mobileNumber: mobileInput.value, email: emailInput.value, adminId, password });
+                localStorage.setItem('users', JSON.stringify(users));
+                alert('Registration successful! You can now log in.');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

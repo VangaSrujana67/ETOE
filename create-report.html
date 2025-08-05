@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Report - Swachhta and Life</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .button {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+        /* Hamburger Menu Style */
+        .menu-icon {
+            display: block;
+            width: 30px;
+            height: 3px;
+            background-color: #fff;
+            margin: 6px auto;
+            transition: 0.3s;
+        }
+
+        .menu-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        /* Hide the menu initially */
+        .menu-items {
+            display: none;
+            position: absolute;
+            top: 40px;
+            left: 20px;
+            background-color: #4CAF50;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-items a {
+            display: block;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .menu-items a:hover {
+            background-color: #45a049;
+        }
+
+        .reports-section {
+            margin-top: 50px;
+            text-align: left;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .reports-section h3 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+        .reports-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .reports-section ul li {
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .reports-section ul li:hover {
+            background-color: #f0f0f0;
+        }
+        .area {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .details {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Create Report - Swachhta and Life</h1>
+    </div>
+
+    <!-- Hamburger Menu Icon -->
+    <div class="menu-container" onclick="toggleMenu()">
+        <div class="menu-icon"></div>
+        <div class="menu-icon"></div>
+        <div class="menu-icon"></div>
+    </div>
+
+    <!-- Menu Items -->
+    <div class="menu-items" id="menuItems">
+        <a href="home.html">Home</a>
+        <a href="alerts.html">Alerts</a>
+        <a href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+    </div>
+
+    <div class="container">
+        <h2>Create a New Report</h2>
+        <p>Click the button below to proceed to the details page.</p>
+        <a href="details.html" class="button">Create Report</a>
+    </div>
+
+    <!-- Section for displaying previous reports -->
+    <div class="reports-section">
+        <h3>Previous Reports</h3>
+        <ul>
+            <li>
+                <div class="area">Koritapadhu</div>
+                <div class="details">Plastic waste accumulation reported near the school area. Cleanup completed on Jan 20, 2025.</div>
+            </li>
+            <li>
+                <div class="area">Brodipet</div>
+                <div class="details">Overflowing garbage bins near the market. Immediate action required on Jan 22, 2025.</div>
+            </li>
+            <li>
+                <div class="area">Patnambazar</div>
+                <div class="details">Unattended construction debris causing obstruction on the main road. Issue escalated to higher authorities on Jan 18, 2025.</div>
+            </li>
+            <li>
+                <div class="area">Madhavapet</div>
+                <div class="details">Stagnant water and garbage near the park. Reported to the municipal authorities for swift action on Jan 15, 2025.</div>
+            </li>
+            <li>
+                <div class="area">Market Road</div>
+                <div class="details">Illegal dumping of waste behind shops. Inspection completed and report submitted on Jan 10, 2025.</div>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        // Toggle Menu Visibility
+        function toggleMenu() {
+            const menuItems = document.getElementById("menuItems");
+            if (menuItems.style.display === "none" || menuItems.style.display === "") {
+                menuItems.style.display = "block";
+            } else {
+                menuItems.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
